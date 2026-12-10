@@ -380,6 +380,15 @@ class LedgerClient(object):
     def delete_ca(self):
         return self.apdu_secure_exchange(LedgerSecureIns.RESET_CUSTOM_CERTIFICATE)
 
+    def get_attestation_pubkey(self) -> bytes:
+        # GET_CERTIFICATE is only valid during SCP mutual authentication.
+        # Walk the handshake and extract the device key from the first cert.
+        server = SimpleServer(self.private_key)
+        self.authenticate(server)
+        if server.device_public_key is None:
+            raise CommException("Unable to retrieve attestation public key")
+        return server.device_public_key
+
     def get_version_info(self):
         data = self.apdu_exchange(LedgerIns.GET_VERSION)
         version_info = VersionInfo.parse(data)

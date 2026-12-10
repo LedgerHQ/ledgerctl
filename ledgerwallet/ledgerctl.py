@@ -335,6 +335,13 @@ def delete_ca(get_client):
             raise
 
 
+@cli.command("get-attestation-pubkey", help="Get the device attestation public key.")
+@click.pass_obj
+def get_attestation_pubkey(get_client):
+    pubkey = get_client().get_attestation_pubkey()
+    click.echo(pubkey.hex())
+
+
 # Taken from
 # https://web.archive.org/web/20111010015624/http://blogmag.net/blog/read/38/Print_human_readable_file_size
 def sizeof_fmt(num, suffix="B"):

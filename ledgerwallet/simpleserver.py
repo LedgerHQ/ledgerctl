@@ -19,6 +19,7 @@ class SimpleServer(LedgerServer):
         self.master_public = master_private.pubkey.serialize(False)
         self.shared_secret: Optional[bytes] = None
         self.ephemeral_private: Optional[bytes] = None
+        self.device_public_key: Optional[bytes] = None
 
         self.cert_chain = cert_chain
 
@@ -62,7 +63,7 @@ class SimpleServer(LedgerServer):
             # First cert contains a header field which holds the certificate's
             # public key role
             if i == 0:
-                # device_public_key = certificate_public_key
+                self.device_public_key = certificate_public_key
                 certificate_signed_data = (
                     bytes([CERT_ROLE_DEVICE])
                     + certificate_header
